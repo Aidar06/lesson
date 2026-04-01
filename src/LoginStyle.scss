@@ -1,0 +1,116 @@
+$primary-color: #4a90e2;
+$error-color: #ff4d4f;
+$bg-color: #f5f7fa;
+$white: #ffffff;
+$radius: 12px;
+
+.login {
+  // Центрирование всей формы по центру экрана
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  background-color: $bg-color;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+
+  &__title {
+    margin-bottom: 24px;
+    font-size: 1.6rem;
+    color: #333;
+    font-weight: 600;
+  }
+
+  &__input-wrapper {
+    position: relative; // Для позиционирования кнопки "Показать"
+    width: 100%;
+    max-width: 320px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+  }
+
+  &__input {
+    width: 100%;
+    padding: 14px 90px 14px 16px; // Отступ справа под кнопку
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: $radius;
+    background: $white;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 4px rgba($primary-color, 0.1);
+    }
+  }
+
+  &__toggle-btn {
+    position: absolute;
+    right: 8px;
+    background: none;
+    border: none;
+    color: $primary-color;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+
+    &:hover {
+      background-color: rgba($primary-color, 0.05);
+    }
+  }
+
+  &__btn {
+    width: 100%;
+    max-width: 320px;
+    padding: 14px;
+    background-color: $primary-color;
+    color: white;
+    border: none;
+    border-radius: $radius;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba($primary-color, 0.2);
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: darken($primary-color, 8%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba($primary-color, 0.3);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  &__error {
+    margin-top: 16px;
+    color: $error-color;
+    font-size: 0.9rem;
+    font-weight: 500;
+    animation: shake 0.4s ease-in-out;
+  }
+}
+
+// Анимация тряски при ошибке
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@media (max-width: 480px) {
+  .login {
+    &__input-wrapper, &__btn {
+      max-width: 100%;
+    }
+  }
+}
